@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Universe - Kumpulan Media Interaktif Matematika</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* BASE & THEME */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Tema Luar Angkasa Gelap */
+            background: linear-gradient(135deg, #1a2543 0%, #0f1729 50%, #1a2543 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Space Decorative Background (Bintang-bintang) */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.2) 0%, transparent 50%),
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(2px 2px at 160px 30px, #fff, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            pointer-events: none;
+            z-index: -1;
+            animation: twinkle 4s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Floating Space Icons */
+        .space-decorative {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            color: #4ECDC4;
+            text-shadow: 0 0 15px rgba(78, 205, 196, 0.5);
+            opacity: 0.4 !important; 
+        }
+        .space-astronaut { top: 15%; left: 5%; font-size: 3rem; animation: float 6s ease-in-out infinite; }
+        .space-planet { top: 20%; right: 5%; font-size: 4rem; animation: float 8s ease-in-out infinite reverse; }
+        .space-saturn { bottom: 20%; right: 10%; font-size: 3rem; animation: float 7s ease-in-out infinite; }
+        .space-moon { bottom: 25%; left: 5%; font-size: 2rem; animation: float 5s ease-in-out infinite reverse; }
+        .space-rocket { top: 60%; left: 8%; font-size: 2.5rem; animation: float 9s ease-in-out infinite; }
+        .space-satellite { bottom: 60%; right: 8%; font-size: 2rem; animation: float 6s ease-in-out infinite reverse; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        /* HEADER & NAVIGATION */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(26, 37, 67, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 14px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(15, 23, 41, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .logo-text {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #4ECDC4, #fff, #4ECDC4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(78,205,196,0.5);
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: #f8f9fa;
+            margin-bottom: 25px;
+            font-weight: 300;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, #4ECDC4, #44A08D);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            box-shadow: 0 8px 25px rgba(15, 23, 41, 0.3);
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            text-decoration: none;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(45deg, #78C7FF, #4ECDC4);
+            box-shadow: 0 8px 25px rgba(120, 199, 255, 0.4);
+            transform: scale(1.02);
+        }
+        
+        .nav-btn.login {
+            background: linear-gradient(45deg, #FF6B6B, #dc3545) !important;
+        }
+
+        /* CONTENT SECTIONS */
+        .content-section {
+            display: none;
+            background: rgba(26, 37, 67, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(15, 23, 41, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(78, 205, 196, 0.2);
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #4ECDC4;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            text-shadow: 0 0 10px rgba(78, 205, 196, 0.3);
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(45deg, #4ECDC4, #78C7FF);
+            border-radius: 2px;
+        }
+
+        /* Konten Beranda */
+        .intro-text {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #E8F4FD;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(26, 37, 67, 0.5);
+            border-radius: 10px;
+            border: 1px solid rgba(78, 205, 196, 0.2);
+        }
+        
+        .home-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #FF6B6B;
+            margin-bottom: 10px;
+        }
+
+        /* MATERI CARD STYLES */
+        .card {
+            background: rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(8px);
+            border-radius: 14px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 30px rgba(78, 205, 196, 0.2); 
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            color: #f0f0f0;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(78, 205, 196, 0.4);
+        }
+        
+        /* UKURAN FOTO LANDSCAPE (250x150) */
+        .card-illustration {
+            width: 250px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 3px solid #4ECDC4;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.5);
+        }
+        
+        .card-content {
+            flex-grow: 1;
+        }
+        
+        .card-content h2 {
+            font-size: 1.4rem;
+            color: #FF6B6B;
+            margin-bottom: 10px;
+        }
+        .card-content p {
+            font-size: 0.95rem;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+        .link-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .link-btn {
+            padding: 8px 15px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            color: white;
+        }
+        .link-btn.canva { background-color: #4ECDC4; }
+        .link-btn.video { background-color: #FF6B6B; }
+        .link-btn.ppt { background-color: #78C7FF; }
+        .link-btn.quiz { background-color: #FFC300; }
+        .link-btn:hover { transform: translateY(-2px); }
+
+        /* PROFILE CARD STYLES */
+        .profile-card {
+            background: linear-gradient(135deg, #1a2543, #0f1729);
+            border-radius: 14px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid #4ECDC4;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            color: #f0f0f0;
+        }
+
+        .profile-picture {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #FF6B6B;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.7);
+        }
+
+        .profile-info h3 {
+            font-size: 1.5rem;
+            color: #4ECDC4;
+            margin-bottom: 15px;
+        }
+
+        .profile-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .profile-info li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .profile-info strong {
+            color: #78C7FF;
+            font-weight: 600;
+        }
+
+        .profile-info a {
+            color: #FFC300;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .profile-info a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+        
+        /* EVALUATION STYLES */
+        .evaluation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .eval-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 14px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .eval-card:hover {
+            background: rgba(78, 205, 196, 0.2);
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(78, 205, 196, 0.3);
+        }
+
+        .eval-card i {
+            color: #FF6B6B;
+            margin-bottom: 10px;
+        }
+
+        .eval-card h4 {
+            font-size: 1.1rem;
+            color: #4ECDC4;
+        }
+        
+        /* FEATURE CARD (GUIDE) STYLES */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: rgba(78, 205, 196, 0.1);
+            padding: 20px;
+            border-radius: 14px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid #4ECDC4;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            background: rgba(78, 205, 196, 0.2);
+            transform: scale(1.03);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #FFC300;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #78C7FF;
+        }
+
+        .feature-description {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+            font-size: 0.8rem;
+            margin-top: 40px;
+        }
+
+
+        /* Media Query Responsif */
+        @media (max-width: 900px) {
+            .card {
+                flex-direction: column;
+                text-align: center;
+            }
+            /* Menyesuaikan ilustrasi materi saat di mode kolom */
+            .card-illustration {
+                width: 100%; /* Lebar penuh */
+                max-width: 300px; /* Batasan lebar agar tidak terlalu besar di tengah */
+                height: 180px; /* Tinggi yang proporsional */
+                margin-bottom: 15px;
+            }
+            .link-group {
+                justify-content: center;
+            }
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .profile-info ul {
+                text-align: left;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+                align-items: center;
+            }
+            .nav-btn {
+                width: 200px;
+                margin: 5px 0;
+            }
+            .logo-text {
+                font-size: 2.5rem;
+            }
+            /* Sembunyikan dekorasi di mobile */
+            .space-decorative {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="space-decorative space-astronaut">👨‍🚀</div>
+    <div class="space-decorative space-planet">🪐</div>
+    <div class="space-decorative space-saturn">🌍</div>
+    <div class="space-decorative space-moon">🌙</div>
+    <div class="space-decorative space-rocket">🚀</div>
+    <div class="space-decorative space-satellite">🛰️</div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <h1 class="logo-text">MATH UNIVERSE</h1>
+            </div>
+            <div class="tagline">Kumpulan Media Interaktif Matematika</div>
+
+            <div class="nav-menu">
+                <button class="nav-btn active" onclick="showSection('home', this)">🏠 Beranda</button>
+                <button class="nav-btn" onclick="showSection('guide', this)">📖 Petunjuk Penggunaan</button>
+                <button class="nav-btn" onclick="showSection('evaluation', this)">📊 Evaluasi</button>
+                <a href="#" class="nav-btn login">
+                    <i class="fas fa-sign-in-alt"></i> Masuk
+                </a>
+            </div>
+        </div>
+
+        <div id="home" class="content-section active">
+            <h2 class="section-title home-title">Selamat Datang Di Math Universe</h2>
+            <div class="intro-text">
+                <p style="font-size: 1.2rem; font-weight: 600; color: #4ECDC4;">Kumpulan Media Interaktif Matematika</p>
+                <p>Selamat datang di Math Universe! Mari kita bedah tuntas materi matematika langkah demi langkah. Akses mudah ke materi inti, video penunjang, slide praktis, dan kumpulan soal. Belajar matematika tidak pernah semudah ini! 🚀</p>
+            </div>
+            
+            <h3 class="section-title" style="font-size: 1.5rem; margin-top: 50px;">📚 Daftar Materi Interaktif</h3>
+            
+            <div class="card">
+                <img src="GALERY GAMBAR/foto pecahan.jpg" alt="Ilustrasi Konsep Pecahan" class="card-illustration">
+                <div class="card-content">
+                    <h2>1. Pengenalan dan Jenis-jenis Pecahan</h2>
+                    <p>Materi dasar yang menjelaskan pengertian pecahan, pembilang dan penyebut, serta macam-macam pecahan (biasa, campuran, desimal, persen).</p>
+                    <div class="link-group">
+                        <a href="https://www.canva.com/design/DAG0bk-b904/KRGJo_sfceluIOh4RiT5Xw/edit?utm_content=DAG0bk-b904&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" class="link-btn canva">Lihat Materi (Canva) 🎨</a>
+                        <a href="https://youtu.be/oVHnt_M_Ogc?si=Ta6BZEuPf0PnZwN4" class="link-btn video">Video Pembelajaran ▶️</a>
+                        <a href="https://drive.google.com/file/d/1aBcDeFgHiJkLmNoPqRsTuVwXyZaBcD/view?usp=sharing" class="link-btn ppt">Slide Presentasi (Drive) 📄</a>
+                        <a href="https://wayground.com/signup/qdp?quizId=6762621299a048426df8d284&fromPage=/admin/quiz/6762621299a048426df8d284/pecahan-senilai-untuk-siswa-kelas-7&action=use_activity&ctaSource=use_activity_cta" class="link-btn quiz">Kuis Interaktif 🎮</a>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="GALERY GAMBAR/eksponen itu asikk.jpg" alt="Ilustrasi Eksponen" class="card-illustration">
+                <div class="card-content">
+                    <h2>2. Eksponen Itu Asik</h2>
+                    <p>Pengenalan bilangan eksponen. Termasuk definisi, bentuk umum, sifatnya, hingga contoh dan latihan soal bilangan eksponen.</p>
+                    <div class="link-group">
+                        <a href="https://www.canva.com/design/DAF2Q1g3h4i/view" target="_blank" class="link-btn canva">Lihat Materi (Canva) 🎨</a>
+                        <a href="https://www.youtube.com/watch?v=F0GkLpZtYqH" target="_blank" class="link-btn video">Video Pembelajaran ▶️</a>
+                        <a href="https://drive.google.com/file/d/2bCdEfGhIjKlMnOpQrStUvWxYzAbCdE/view?usp=sharing" target="_blank" class="link-btn ppt">Slide Presentasi (Drive) 📄</a>
+                        <a href="https://wayground.com/join/quiz/5dee57cdd35f40001b57b222/start?studentShare=true" target="_blank" class="link-btn quiz">Kuis Interaktif 🎮</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="GALERY GAMBAR/etnomatematika kue bugis.jpg" alt="Ilustrasi Kue Bugis" class="card-illustration">
+                <div class="card-content">
+                    <h2>3. Etnomatematika Jajanan Tradisional Kue Bugis</h2>
+                    <p>Memahami arti etnomatematika dan belajar matematika dari jajanan tradisional kue bugis.</p>
+                    <div class="link-group">
+                        <a href="https://www.canva.com/design/DAF3R2i5j6k/view" target="_blank" class="link-btn canva">Lihat Materi (Canva) 🎨</a>
+                        <a href="https://youtu.be/KqZM9544YDs?si=L2SfsGDr2rWupXel" target="_blank" class="link-btn video">Video Pembelajaran ▶️</a>
+                        <a href="https://drive.google.com/file/d/3cDeFgHiJkLmNoPqRsTuVwXyZaBcD/view?usp=sharing" target="_blank" class="link-btn ppt">Slide Presentasi (Drive) 📄</a>
+                        <a href="https://wayground.com/join/quiz/628856cf4b5d08001d9b51f6/start?studentShare=true" target="_blank" class="link-btn quiz">Kuis Interaktif 🎮</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="GALERY GAMBAR/lingkaran 360.jpg" alt="Ilustrasi Konversi Pecahan" class="card-illustration">
+                <div class="card-content">
+                    <h2>4. Kenapa Lingkaran Sudutnya 360 Derajat?</h2>
+                    <p>Cari tahu kenapa sudutnya lingkaran 360 derajat.</p>
+                    <div class="link-group">
+                        <a href="https://www.canva.com/design/DAF4S3j7k8l/view" target="_blank" class="link-btn canva">Lihat Materi (Canva) 🎨</a>
+                        <a href="https://youtu.be/sf7LUaD_Ehw?si=iVLD32LLd-GZsqrZ" target="_blank" class="link-btn video">Video Pembelajaran ▶️</a>
+                        <a href="https://drive.google.com/file/d/4dEfGhIjKlMnOpQrStUvWxYzAbCdE/view?usp=sharing" target="_blank" class="link-btn ppt">Slide Presentasi (Drive) 📄</a>
+                        <a href="https://wayground.com/join/quiz/5d916a1b675aa9001ae22be4/start?studentShare=true" target="_blank" class="link-btn quiz">Kuis Interaktif 🎮</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="profile-card">
+                <img src="GALERY GAMBAR/foto lum fiph.jpg" alt="Foto Profil" class="profile-picture"> 
+                <div class="profile-info">
+                    <h3>👋 Tentang Pembuat Materi</h3>
+                    <ul>
+                        <li><strong>Nama:</strong> Lum Catun Nasiroh</li>
+                        <li><strong>Program Studi:</strong> S1 Pendidikan Matematika Unimus</li>
+                        <li><strong>Motto Hidup:</strong> "Education is the passport to the future, for tomorrow belongs to those who prepare for it today." 🚀</li>
+                        <li><strong>Instagram:</strong> <a href="https://www.instagram.com/[@lumcatun_]" target="_blank">@lumcatun_</a> 📸</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="guide" class="content-section">
+            <h2 class="section-title">Petunjuk Penggunaan Math Universe</h2>
+            <div class="intro-text">
+                Panduan lengkap cara menggunakan platform Math Universe untuk pembelajaran matematika yang efektif.
+            </div>
+            <div class="features-grid">
+                <a href="#home" class="feature-card" onclick="showSection('home', document.querySelector('.nav-menu button:nth-child(1)'))">
+                    <div class="feature-icon">1️⃣</div>
+                    <div class="feature-title">Akses Materi dari Beranda</div>
+                    <div class="feature-description">Semua materi utama (Canva, Video, Slide) dapat diakses langsung dari halaman Beranda. Pilih topik yang Anda inginkan.</div>
+                </a>
+                <div class="feature-card">
+                    <div class="feature-icon">2️⃣</div>
+                    <div class="feature-title">Cek Video & Slide</div>
+                    <div class="feature-description">Tonton video pembelajaran untuk penjelasan visual dan unduh slide presentasi untuk rangkuman praktis.</div>
+                </div>
+                <button class="feature-card" onclick="showSection('evaluation', document.querySelector('.nav-menu button:nth-child(3)'))">
+                    <div class="feature-icon">3️⃣</div>
+                    <div class="feature-title">Kerjakan Evaluasi</div>
+                    <div class="feature-description">Uji pemahaman Anda dengan mengakses link Latihan Soal/Quiz di setiap kartu materi atau tab **Evaluasi**.</div>
+                </button>
+            </div>
+        </div>
+
+        <div id="evaluation" class="content-section">
+            <h2 class="section-title">📊 Evaluasi & Latihan Soal</h2>
+            <div class="intro-text">
+                Uji pemahaman Anda. Klik tautan di bawah ini untuk memulai kuis sesuai materi yang telah Anda pelajari.
+            </div>
+            <div class="evaluation-grid">
+                <a href="https://forms.gle/4mC8xT5wYg7z6VpE9" target="_blank" class="eval-card">
+                    <i class="fas fa-question-circle fa-3x"></i>
+                    <h4>Quiz 1: Pengenalan Pecahan</h4>
+                </a>
+                 <a href="https://forms.gle/9pXwQYmZ3jL7rA2T1" target="_blank" class="eval-card">
+                    <i class="fas fa-square-root-alt fa-3x"></i>
+                    <h4>Quiz 2: Eksponen Itu Asik</h4>
+                </a>
+                <a href="https://forms.gle/sUvR1oPq7tE4iB3D2" target="_blank" class="eval-card">
+                    <i class="fas fa-cube fa-3x"></i>
+                    <h4>Quiz 3: Etnomatematika Kue Bugis</h4>
+                </a>
+                <a href="https://forms.gle/wXyZ7aBcD2eF4gH10" target="_blank" class="eval-card">
+                    <i class="fas fa-percentage fa-3x"></i>
+                    <h4>Quiz 4: Konversi Pecahan</h4>
+                </a>
+            </div>
+        </div>
+        
+    </div>
+
+    <footer>
+        © 2025 — Math Universe | Media Interaktif Matematika.
+    </footer>
+
+    <script>
+        function showSection(sectionId, clickedButton) {
+            // Hapus kelas 'active' dari semua section
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Tambahkan kelas 'active' ke section yang diklik
+            document.getElementById(sectionId).classList.add('active');
+
+            // Hapus kelas 'active' dari semua tombol navigasi kecuali Masuk
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (!btn.classList.contains('login') && btn.tagName === 'BUTTON') {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Tambahkan kelas 'active' ke tombol yang diklik (jika itu tombol navigasi)
+            if (clickedButton && clickedButton.tagName === 'BUTTON') {
+                clickedButton.classList.add('active');
+            } else if (clickedButton && clickedButton.tagName === 'A') {
+                // Jika yang diklik adalah link (seperti 'Masuk'), pastikan tombol navigasi lain non-aktif
+                 document.querySelectorAll('.nav-menu button').forEach(btn => btn.classList.remove('active'));
+            }
+        }
+    </script>
+</body>
+</html>
